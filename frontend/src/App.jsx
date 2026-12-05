@@ -20,8 +20,8 @@ function NotFound() {
 
 const nav = [
   { to: "/", label: "Bolo", hi: "बोलो" },
-  { to: "/customers", label: "Log", hi: "खाते" },
-  { to: "/reminders", label: "Yaad", hi: "याद" },
+  { to: "/log", label: "Log", hi: "खाते" },
+  { to: "/yaad", label: "Yaad", hi: "याद" },
   { to: "/settings", label: "Settings", hi: "सेटिंग" },
 ];
 
@@ -34,8 +34,8 @@ export default function App() {
       <main className={hideNav ? "pb-6" : "pb-24"}>
         <Routes>
           <Route path="/" element={<Home />} />
-          <Route path="/customers" element={<Customers />} />
-          <Route path="/reminders" element={<Reminders />} />
+          <Route path="/log" element={<Customers />} />
+          <Route path="/yaad" element={<Reminders />} />
           <Route path="/settings" element={<Settings />} />
           <Route path="/test" element={<TestLab />} />
           <Route path="*" element={<NotFound />} />
