@@ -222,4 +222,3 @@ evals/              CSV templates (no results claimed)
 - WhatsApp numbers are fake demo placeholders. `mock` mode was tested end-to-end; real Cloud API delivery was not tested because no Meta credentials or approved template exist here. `wa.me` drafts are still manual.
 - India's DPDP Act applicability was not legally reviewed. Verify the official text; this repo gives no legal conclusion.
 - Evaluation numbers are not included. Run `evaluate.py` on your own CSV; do not present the example CSV as evidence.
-- **The demo video has not been recorded or uploaded.** A 90-second script and upload checklist are in `docs/DELIVERABLES.md`.
