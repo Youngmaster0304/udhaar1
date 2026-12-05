@@ -1,0 +1,16 @@
+flowchart TD
+  Start[Daily scheduler / manual run] --> Load[Load active customers + entries]
+  Load --> Due{balance > 0 AND oldest credit >= 30 days?}
+  Due -- no --> Skip[Skip]
+  Due -- yes --> Consent{valid phone AND whatsapp_opt_in?}
+  Consent -- no --> Skip
+  Consent -- yes --> Dedup{reminder_logs has sent for customer + period?}
+  Dedup -- yes --> Skip
+  Dedup -- no --> Message[Build reminder: shop + customer + amount only]
+  Message --> Mode{WHATSAPP_MODE}
+  Mode -- mock --> Mock[Record mock-... sent row; no message leaves]
+  Mode -- cloud --> Cloud[POST Meta WhatsApp Cloud API with approved template]
+  Mode -- off --> Disabled[Do nothing]
+  Mock --> Log[(reminder_logs)]
+  Cloud --> Log
+  Cloud --> Retry[On failure record failed; no duplicate retry inside run]

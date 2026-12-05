@@ -1,0 +1,26 @@
+flowchart TB
+  Shopkeeper[Shopkeeper / Android phone]
+  Shopkeeper --> PWA[React + Vite PWA]
+
+  PWA --> STT[Browser Web Speech API / STT adapter]
+  PWA --> API[FastAPI backend]
+
+  API --> Parser[Pure Python Hindi/English parser]
+  API --> Ledger[SQLAlchemy ledger]
+  API --> Reminder[Reminder builder + scheduler]
+  API --> TTS[Sarvam TTS / browser fallback]
+  API --> Static[Built PWA static assets]
+
+  Ledger --> DB[(SQLite local / Postgres production)]
+  Reminder --> WA[WhatsApp mock / Meta WhatsApp Cloud API]
+  Reminder --> Logs[reminder_logs table]
+
+  GraftUser[Any Graftcode consumer] --> GG[Graftcode Gateway gg]
+  GG --> Graft[Generated Graft / strongly typed client]
+  Graft --> Service[UdhaarService]
+  Service --> Parser
+  Service --> Reminder
+
+  GitHub[GitHub repo] --> Fly[Fly.io]
+  Fly --> API
+  Fly --> Volume[(Fly volume /data)]

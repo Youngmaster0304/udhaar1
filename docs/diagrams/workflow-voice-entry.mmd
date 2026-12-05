@@ -1,0 +1,13 @@
+flowchart TD
+  Start[Open PWA / Home] --> Speak[Speak Hindi / English / Hinglish]
+  Speak --> STT[Browser STT or STT adapter]
+  STT --> Parse[POST /parse]
+  Parse --> Check{confidence >= 0.70 AND customer + amount resolved?}
+
+  Check -- no --> Clarify[Ask repeat / choose / confirm / new customer / keypad]
+  Clarify --> Speak
+  Check -- yes --> Confirm[Show reply + 3-second confirmation + Undo]
+  Confirm --> Save[POST /entries]
+  Save --> DB[(Save active credit/payment)]
+  DB --> Readback[Sarvam TTS / browser speech fallback]
+  Readback --> Done[Show saved + Undo]

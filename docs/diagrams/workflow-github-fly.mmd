@@ -1,0 +1,9 @@
+flowchart TD
+  Clone[C:\Users\Abhinav\udhaar1] --> Tests[python -m pytest backend\tests]
+  Tests --> Build[npm run build in frontend]
+  Build --> Commit[git add + git commit]
+  Commit --> Push[git push origin main]
+  Push --> GitHub[GitHub Youngmaster0304/udhaar1]
+  GitHub --> Deploy[fly deploy --remote-only -a udhaar-abhinav-jha]
+  Deploy --> Health[GET /health]
+  Health --> Live[https://udhaar-abhinav-jha.fly.dev]

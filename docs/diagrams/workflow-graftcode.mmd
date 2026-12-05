@@ -1,0 +1,11 @@
+flowchart TD
+  Dev[Developer / AI] --> Run[Run gg.exe]
+  Run --> Module[Load graftcode/udhaar-service]
+  Module --> Meta[Read pyproject.toml]
+  Module --> Analyze[Analyze public class + methods]
+  Analyze --> Graft[Generate strongly typed Graft]
+  Graft --> Install[Package manager install]
+  Install --> Call[Call UdhaarService like local code]
+  Call --> Service[UdhaarService]
+  Service --> Parser[app.parser]
+  Service --> Reminder[app.reminders]

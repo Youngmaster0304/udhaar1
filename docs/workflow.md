@@ -1,6 +1,10 @@
 # Udhaar workflows
 
+**Diagram sources:** [`diagrams/`](diagrams/)
+
 ## 1. Voice entry workflow
+
+**Source:** [`diagrams/workflow-voice-entry.mmd`](diagrams/workflow-voice-entry.mmd)
 
 ```mermaid
 flowchart TD
@@ -61,6 +65,8 @@ Manual reminders are not automatic; no message is sent by Udhaar itself.
 
 ## 5. Automatic WhatsApp reminder workflow
 
+**Source:** [`diagrams/workflow-whatsapp-reminder.mmd`](diagrams/workflow-whatsapp-reminder.mmd)
+
 ```mermaid
 sequenceDiagram
   participant Scheduler as Asyncio scheduler
@@ -95,6 +101,8 @@ sequenceDiagram
 
 ## 6. Graftcode workflow
 
+**Source:** [`diagrams/workflow-graftcode.mmd`](diagrams/workflow-graftcode.mmd)
+
 ```mermaid
 flowchart TD
   Dev[Developer / AI] --> Run[Run gg.exe]
@@ -122,6 +130,8 @@ flowchart TD
 Open `http://localhost:18080/GV`. Copy the generated package-manager command from Vision. Optional `--projectKey YOUR_PROJECT_KEY` gives stable registry URLs + portal + MCP. See `GRAFTCODE.md`.
 
 ## 7. GitHub + Fly deployment workflow
+
+**Source:** [`diagrams/workflow-github-fly.mmd`](diagrams/workflow-github-fly.mmd)
 
 ```mermaid
 flowchart TD

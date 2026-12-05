@@ -1,5 +1,7 @@
 # Udhaar architecture
 
+**Diagram source:** [`diagrams/architecture.mmd`](diagrams/architecture.mmd)
+
 Udhaar is a single-service PWA + API prototype. FastAPI serves the built React app and the API from the same origin. The parser is pure Python; no LLM is required to save an entry. Graftcode is added as an extra local service layer alongside the existing REST API; it does not replace or bypass the app's confidence checks.
 
 ## System context
