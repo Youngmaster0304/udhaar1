@@ -121,6 +121,58 @@ Real delivery depends on Meta template approval, the customer's WhatsApp availab
 - Privacy: no audio stored; transcript-only logs; delete-all endpoint and Settings button.
 - STT adapter interface (`backend/app/stt/`) with mock, browser, cloud stubs.
 
+## Architecture diagram
+
+```mermaid
+flowchart TB
+  Shopkeeper[Shopkeeper / Android phone] --> PWA[React + Vite PWA]
+
+  PWA --> STT[Browser Web Speech API / STT adapter]
+  PWA --> API[FastAPI backend]
+
+  API --> Parser[Pure Python Hindi/English parser]
+  API --> Ledger[SQLAlchemy ledger]
+  API --> Reminder[Reminder builder + scheduler]
+  API --> TTS[Sarvam TTS / browser fallback]
+  API --> Static[Built PWA static assets]
+
+  Ledger --> DB[(SQLite local / Postgres production)]
+  Reminder --> WA[WhatsApp mock / Meta WhatsApp Cloud API]
+  Reminder --> Logs[reminder_logs table]
+
+  GraftUser[Any Graftcode consumer] --> GG[Graftcode Gateway gg]
+  GG --> Graft[Generated Graft / strongly typed client]
+  Graft --> Service[UdhaarService]
+  Service --> Parser
+  Service --> Reminder
+
+  GitHub[GitHub repo] --> Fly[Fly.io]
+  Fly --> API
+  Fly --> Volume[(Fly volume /data)]
+```
+
+Full details: [`docs/architecture.md`](docs/architecture.md) · source: [`docs/diagrams/architecture.mmd`](docs/diagrams/architecture.mmd)
+
+## Workflow diagram
+
+```mermaid
+flowchart TD
+  Start[Open PWA / Home] --> Speak[Speak Hindi / English / Hinglish]
+  Speak --> STT[Browser STT or STT adapter]
+  STT --> Parse[POST /parse]
+  Parse --> Check{confidence >= 0.70 AND customer + amount resolved?}
+
+  Check -- no --> Clarify[Ask repeat / choose / confirm / new customer / keypad]
+  Clarify --> Speak
+  Check -- yes --> Confirm[Show reply + 3-second confirmation + Undo]
+  Confirm --> Save[POST /entries]
+  Save --> DB[(Save active credit/payment)]
+  DB --> Readback[Sarvam TTS / browser speech fallback]
+  Readback --> Done[Show saved + Undo]
+```
+
+Full workflows: [`docs/workflow.md`](docs/workflow.md) · sources: [`docs/diagrams/`](docs/diagrams/)
+
 ## Diagrams and documentation
 
 - **Architecture:** [`docs/architecture.md`](docs/architecture.md) — system context, request flow, WhatsApp, data model, Graftcode, deployment.
