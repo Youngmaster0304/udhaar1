@@ -110,6 +110,15 @@ Real delivery depends on Meta template approval, the customer's WhatsApp availab
 - Privacy: no audio stored; transcript-only logs; delete-all endpoint and Settings button.
 - STT adapter interface (`backend/app/stt/`) with mock, browser, cloud stubs.
 
+## Diagrams and documentation
+
+- **Architecture:** [`docs/architecture.md`](docs/architecture.md) — system context, request flow, WhatsApp, data model, Graftcode, deployment.
+- **Workflows:** [`docs/workflow.md`](docs/workflow.md) — voice entry, correction/undo, reminders, Graftcode, GitHub + Fly.
+- **Graftcode:** [`GRAFTCODE.md`](GRAFTCODE.md)
+- **Deliverables:** [`docs/DELIVERABLES.md`](docs/DELIVERABLES.md)
+- **Pitch deck:** [`docs/pitch/Udhaar-Pitch-Deck.pdf`](docs/pitch/Udhaar-Pitch-Deck.pdf)
+- **YouTube upload sheet:** [`docs/youtube/UPLOAD.md`](docs/youtube/UPLOAD.md)
+
 ## Main API
 
 | Method | Path | Purpose |
@@ -137,7 +146,7 @@ backend/app/        config, db, models, schemas, parser, ledger, reminders, what
 backend/tests/      86 tests
 backend/scripts/    evaluate.py, log_session.py
 frontend/src/       Home, Customers, Reminders, Settings, hidden /test, STT/TTS adapters
-docs/               deliverables, architecture, privacy, demo script
+docs/               deliverables, architecture, workflow, pitch deck, YouTube assets, privacy, demo script
 Dockerfile          single-service build (PWA + API)
 fly.toml            live Fly.io config (sin, volume, health check)
 render.yaml         Render Blueprint alternative (web service + Postgres)
