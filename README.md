@@ -7,7 +7,7 @@ Voice-first credit ledger for a busy tea stall. The shopkeeper speaks one senten
 ## Run in one command (Windows)
 
 ```powershell
-cd C:\Users\Abhinav\udhaar
+cd C:\Users\Abhinav\udhaar1
 .\run.ps1
 ```
 
@@ -42,9 +42,20 @@ Last verified: **86 passed** (parser: 40 utterances + number/name/language/safet
 
 Frontend production check: `cd frontend; npm run build` — verified.
 
-## Deploy on the web
+## Live deployments
 
-**Live on Fly.io:** https://udhaar-abhinav-jha.fly.dev
+| Target | Link |
+|---|---|
+| **Production app** | https://udhaar-abhinav-jha.fly.dev |
+| **Health check** | https://udhaar-abhinav-jha.fly.dev/health |
+| **API docs** | https://udhaar-abhinav-jha.fly.dev/docs |
+| **Fly dashboard** | https://fly.io/apps/udhaar-abhinav-jha |
+| **Fly monitoring** | https://fly.io/apps/udhaar-abhinav-jha/monitoring |
+| **GitHub repo** | https://github.com/Youngmaster0304/udhaar1 |
+
+Current Fly app: `udhaar-abhinav-jha`, region `sin`, always-on `1/1`. No login; demo data only. Real WhatsApp delivery is not enabled (`WHATSAPP_MODE=mock`). Render is a blueprint alternative, not a separately live deployment.
+
+## Deploy on the web
 
 The repo builds as one Docker service: FastAPI serves the API and the built PWA from the same origin. Fly runs it in the `abhinav-jha-335` organization on a 1 GB volume-backed Machine in Singapore. A Render Blueprint is included as an alternative.
 

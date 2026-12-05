@@ -7,8 +7,13 @@ The repo builds as **one Docker service**: FastAPI serves the API and the built 
 - App: `udhaar-abhinav-jha`
 - Organization: `abhinav-jha-335`
 - Region: Singapore (`sin`)
-- URL: https://udhaar-abhinav-jha.fly.dev
-- Data: SQLite on the encrypted Fly volume `udhaar_data`, mounted at `/data`.
+- **URL:** https://udhaar-abhinav-jha.fly.dev
+- **Health check:** https://udhaar-abhinav-jha.fly.dev/health
+- **API docs:** https://udhaar-abhinav-jha.fly.dev/docs
+- **Fly dashboard:** https://fly.io/apps/udhaar-abhinav-jha
+- **Fly monitoring:** https://fly.io/apps/udhaar-abhinav-jha/monitoring
+- **GitHub repo:** https://github.com/Youngmaster0304/udhaar1
+- **Data:** SQLite on the encrypted Fly volume `udhaar_data`, mounted at `/data`.
 
 The app uses `WHATSAPP_MODE=mock` and runs always-on (`min_machines_running=1`, `auto_stop_machines='off'`) so the in-process scheduler can send automatic reminders at 10:00 IST. `WHATSAPP_AUTO_SEND=true`. In mock mode these sends are recorded but not delivered to WhatsApp; set `WHATSAPP_MODE=cloud` plus Meta credentials to deliver for real. Always-on 1 GB shared Machine costs roughly $5/month against Fly credit.
 
