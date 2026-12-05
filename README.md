@@ -48,12 +48,9 @@ Frontend production check: `cd frontend; npm run build` — verified.
 |---|---|
 | **Production app** | https://udhaar-abhinav-jha.fly.dev |
 | **Health check** | https://udhaar-abhinav-jha.fly.dev/health |
-| **API docs** | https://udhaar-abhinav-jha.fly.dev/docs |
 | **Fly dashboard** | https://fly.io/apps/udhaar-abhinav-jha |
 | **Fly monitoring** | https://fly.io/apps/udhaar-abhinav-jha/monitoring |
 | **GitHub repo** | https://github.com/Youngmaster0304/udhaar1 |
-
-Current Fly app: `udhaar-abhinav-jha`, region `sin`, always-on `1/1`. No login; demo data only. Real WhatsApp delivery is not enabled (`WHATSAPP_MODE=mock`). Render is a blueprint alternative, not a separately live deployment.
 
 ## Deploy on the web
 
