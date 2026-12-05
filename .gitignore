@@ -21,3 +21,7 @@ evals/sessions.csv
 .DS_Store
 Thumbs.db
 .vscode/
+
+# Graftcode generated binaries/cache
+gg.exe
+.graftcode/

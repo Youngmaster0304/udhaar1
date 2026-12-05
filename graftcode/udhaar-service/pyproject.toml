@@ -1,0 +1,5 @@
+[project]
+name = "udhaar-service"
+version = "1.0.0"
+requires-python = ">=3.11"
+description = "Udhaar pure domain service exposed through Graftcode"
